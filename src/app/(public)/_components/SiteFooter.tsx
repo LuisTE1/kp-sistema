@@ -6,7 +6,7 @@ import { pie } from "../_content/textos";
 const formatearTelefono = (t: string) =>
   t.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
 
-/** Pie sobre agua profunda: la marca y su lema, y cómo pedir. */
+/** Pie sobre agua profunda: la marca y su lema, y cómo pedir. Sin redes sociales. */
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -27,20 +27,25 @@ export function SiteFooter() {
         <div className="site-footer__contacto">
           <p>
             {pie.descripcion}
-            <br />
-            {pie.zona}
+            {pie.zona && (
+              <>
+                <br />
+                {pie.zona}
+              </>
+            )}
+            {pie.horario && (
+              <>
+                <br />
+                {pie.horario}
+              </>
+            )}
           </p>
-          {pie.telefonos.length > 0 && (
+          {pie.telefono && (
             <p>
-              Teléfonos:{" "}
-              {pie.telefonos.map((t, n) => (
-                <span key={t}>
-                  {n > 0 && " y "}
-                  <a href={`tel:+51${t}`} className="site-footer__tel">
-                    {formatearTelefono(t)}
-                  </a>
-                </span>
-              ))}
+              {pie.telefonoEtiqueta}:{" "}
+              <a href={`tel:+51${pie.telefono}`} className="site-footer__tel">
+                {formatearTelefono(pie.telefono)}
+              </a>
             </p>
           )}
           <WhatsAppButton message={mensajes.pedido} className="btn btn--on-deep">

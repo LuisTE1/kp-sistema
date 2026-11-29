@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { formatearSoles, precios } from "./precios";
+import { negocio } from "./negocio";
+import { formatearSoles } from "./precios";
 
 // Intl usa un espacio sin salto entre "S/" y la cifra.
 const sinNbsp = (s: string) => s.replace(/ /g, " ");
@@ -17,7 +18,7 @@ describe("formatearSoles", () => {
     expect(() => formatearSoles(10.5)).toThrow(/céntimos enteros/);
   });
 
-  it("la recarga de bidón cuesta S/ 10 (1000 céntimos)", () => {
-    expect(precios.recargaBidon).toBe(1000);
+  it("la recarga de 20 L cuesta S/ 10 (1000 céntimos) y está confirmada", () => {
+    expect(negocio.precios[20]).toEqual({ valor: 1000, confirmado: true });
   });
 });

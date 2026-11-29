@@ -43,3 +43,9 @@ next-env.d.ts
 
 # Caché y registro de Hallmark (skill de diseño)
 .hallmark/
+
+# Configuración local de Claude Code (permisos y preferencias de esta máquina)
+.claude/settings.local.json
+
+# Referencia de contenido del cliente (trae teléfonos): solo local
+docs/design/landing-reference.html

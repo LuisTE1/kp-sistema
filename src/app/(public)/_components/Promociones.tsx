@@ -1,13 +1,13 @@
 import { WhatsAppButton } from "@/modules/whatsapp";
 import { fotos } from "../_content/fotos";
 import { mensajes } from "../_content/mensajes";
-import { formatearSoles, precios } from "../_content/precios";
 import { presentaciones, promociones } from "../_content/textos";
 import { Foto } from "./Foto";
 
 /**
  * Promociones: el 10 + 1 en grande (la recarga gratis es la gota, dentro
- * de un anillo), el precio de la recarga y dos bloques de agua profunda.
+ * de un anillo), la tabla de presentaciones con su precio publicado, las
+ * formas de pago y dos bloques de agua profunda.
  */
 export function Promociones() {
   const { diezMasUno, recarga, empresas, recomienda } = promociones;
@@ -33,18 +33,33 @@ export function Promociones() {
 
         <div className="recarga reveal">
           <h3 className="recarga__titulo">{recarga.titulo}</h3>
-          <p className="recarga__precio num">{formatearSoles(precios.recargaBidon)}</p>
           <p className="recarga__texto">{recarga.texto}</p>
-          <div className="presentaciones">
-            <p className="presentaciones__titulo">{recarga.presentaciones}</p>
-            <ul className="presentaciones__lista">
-              {presentaciones.map((p) => (
-                <li key={p} className="presentaciones__item num">
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {presentaciones.length > 0 && (
+            <table className="precios">
+              <caption className="visually-hidden">{recarga.tablaEtiqueta}</caption>
+              <thead className="visually-hidden">
+                <tr>
+                  <th scope="col">{recarga.columnaLitros}</th>
+                  <th scope="col">{recarga.columnaPrecio}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {presentaciones.map((p) => (
+                  <tr key={p.litros} className="precios__fila">
+                    <th scope="row" className="precios__litros num">
+                      {p.litros}
+                    </th>
+                    {p.precio ? (
+                      <td className="precios__precio num">{p.precio}</td>
+                    ) : (
+                      <td className="precios__pendiente">{recarga.precioPendiente}</td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {recarga.pagos && <p className="recarga__pagos">{recarga.pagos}</p>}
           <WhatsAppButton message={mensajes.recarga} className="btn btn--quiet">
             {recarga.boton}
           </WhatsAppButton>
@@ -62,6 +77,7 @@ export function Promociones() {
           <article className="pozo reveal">
             <h3 className="pozo__titulo" translate="no">{recomienda.titulo}</h3>
             <p className="pozo__texto">{recomienda.texto}</p>
+            <p className="pozo__nota">{recomienda.nota}</p>
             <WhatsAppButton message={mensajes.recomienda} className="btn btn--on-deep">
               {recomienda.boton}
             </WhatsAppButton>

@@ -228,6 +228,29 @@ html {
   }
 }
 
+/* ---------- Franja de confianza ---------- */
+
+.confianza { background: var(--color-deep); color: var(--color-deep-ink); }
+.confianza__lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding-block: var(--space-md);
+  list-style: none;
+}
+/* Separados por líneas, nunca por puntos. */
+.confianza__dato {
+  padding-block: var(--space-sm);
+  font: 700 var(--text-lg)/1.3 var(--font-display);
+}
+.confianza__dato + .confianza__dato { border-top: 1px solid color-mix(in oklab, var(--color-deep-ink) 25%, transparent); }
+
+@media (min-width: 60rem) {
+  .confianza__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-lg); }
+  .confianza__dato { padding-block: var(--space-xs); }
+  .confianza__dato + .confianza__dato { border-top: 0; border-left: 1px solid color-mix(in oklab, var(--color-deep-ink) 25%, transparent); padding-left: var(--gap-columns); }
+}
+
 /* ---------- Ojo de agua (hilo conductor) ---------- */
 
 .ojo { position: relative; aspect-ratio: 1; }
@@ -443,25 +466,19 @@ html {
   border-top: 3px solid var(--color-ink);
 }
 .recarga__titulo { font-weight: 800; font-size: var(--text-title); }
-.recarga__precio { font: 800 var(--text-display)/1 var(--font-display); letter-spacing: var(--tracking-display); }
 .recarga__texto { max-width: 32ch; }
 
-.presentaciones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-xs);
-}
-.presentaciones__titulo { font-size: var(--text-sm); color: var(--color-ink-2); }
-.presentaciones__lista { display: flex; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
-.presentaciones__item {
-  padding: var(--space-2xs) var(--space-sm);
-  border: 2px solid var(--color-ink);
-  border-radius: var(--radius-pill);
-  font: 800 var(--text-lg)/1.2 var(--font-display);
-  white-space: nowrap;
-}
+/* Presentaciones y precios: filas entre líneas, la cifra en grande. */
+.precios { width: 100%; border-collapse: collapse; }
+.precios__fila { border-bottom: 1px solid var(--color-rule); }
+.precios__fila:first-child { border-top: 1px solid var(--color-rule); }
+.precios__litros,
+.precios__precio,
+.precios__pendiente { padding-block: var(--space-sm); vertical-align: baseline; }
+.precios__litros { text-align: left; font: 800 var(--text-2xl)/1.1 var(--font-display); }
+.precios__precio { text-align: right; font: 800 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.precios__pendiente { text-align: right; font-size: var(--text-sm); color: var(--color-ink-2); }
+.recarga__pagos { margin-block: var(--space-xs); }
 
 .promos__pozos {
   display: grid;
@@ -481,7 +498,9 @@ html {
   color: var(--color-deep-ink);
 }
 .pozo__titulo { font-weight: 800; font-size: var(--text-2xl); line-height: 1.1; }
-.pozo__texto { max-width: 42ch; margin-bottom: var(--space-xs); }
+.pozo__texto { max-width: 42ch; }
+.pozo__nota { margin-top: calc(-1 * var(--space-xs)); margin-bottom: var(--space-xs); font-size: var(--text-sm); color: var(--color-deep-ink-2); }
+.pozo__texto:last-of-type { margin-bottom: var(--space-xs); }
 
 @media (min-width: 60rem) {
   .promos { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }

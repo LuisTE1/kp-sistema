@@ -12,7 +12,6 @@ export const mensajes = {
   recarga: "Hola K&P, quiero pedir una recarga de bidón.",
   empresas:
     "Hola K&P, tengo un negocio y quiero información de K&P Empresas.",
-  recomienda:
-    "Hola K&P, quiero recomendar K&P a un conocido. ¿Cómo gano beneficios?",
+  recomienda: "Hola K&P, quiero recomendar K&P a un conocido. ¿Cómo funciona?",
   partner: "Hola K&P, tengo un negocio y quiero ser partner de K&P.",
 } as const;

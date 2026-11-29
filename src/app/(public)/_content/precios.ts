@@ -1,10 +1,7 @@
 /**
- * Precios en céntimos (enteros). Se formatean solo al mostrarlos.
- * Fuente: docs/design/landing-reference.html.
+ * Formato de dinero. Los precios viven en negocio.ts, en céntimos
+ * (enteros), y se formatean solo al mostrarlos.
  */
-export const precios = {
-  recargaBidon: 1000, // S/ 10
-} as const;
 
 const conCentimos = new Intl.NumberFormat("es-PE", {
   style: "currency",
