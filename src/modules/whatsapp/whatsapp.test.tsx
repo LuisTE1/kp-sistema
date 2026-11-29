@@ -1,3 +1,6 @@
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WhatsAppButton, whatsappLink } from "./index";
@@ -91,5 +94,37 @@ describe("assertWhatsAppConfigured", () => {
     expect(() => assertWhatsAppConfigured()).toThrow(
       /Falta NEXT_PUBLIC_WHATSAPP/,
     );
+  });
+});
+
+describe("scripts/assert-env.mjs (guardia del build)", () => {
+  const script = fileURLToPath(
+    new URL("../../../scripts/assert-env.mjs", import.meta.url),
+  );
+  // cwd temporal: así el script no lee el .env.local real del proyecto.
+  const run = (value: string | undefined) =>
+    spawnSync(process.execPath, [script], {
+      cwd: tmpdir(),
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        NEXT_PUBLIC_WHATSAPP: value,
+      } as NodeJS.ProcessEnv,
+    });
+
+  it("termina con código 0 con un número válido", () => {
+    expect(run("51987654321").status).toBe(0);
+  });
+
+  it("termina con código 1 y mensaje claro si falta", () => {
+    const result = run(undefined);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/Falta NEXT_PUBLIC_WHATSAPP/);
+  });
+
+  it("termina con código 1 si el formato es inválido", () => {
+    const result = run("+51 987");
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/formato inválido/);
   });
 });

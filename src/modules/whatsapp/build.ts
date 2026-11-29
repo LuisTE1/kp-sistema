@@ -1,3 +1,3 @@
-// Segunda entrada del módulo, solo para next.config.ts: no importa React,
-// así que se puede cargar al configurar Next.
-export { assertWhatsAppConfigured } from "./whatsapp";
+// Segunda entrada del módulo, solo para scripts/assert-env.mjs. Node la carga
+// directamente (sin Next), por eso no importa React y usa extensión ".ts".
+export { assertWhatsAppConfigured } from "./whatsapp.ts";
