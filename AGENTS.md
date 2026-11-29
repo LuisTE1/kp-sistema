@@ -45,7 +45,8 @@ repartidor o vendedor. (Todavía no se define modelo de datos.)
 
 - **No instalar librerías sin preguntar antes.** Aplica a dependencias y a
   devDependencies. Gestor de paquetes: **npm**.
-- **"Terminado" = lint, typecheck y pruebas pasan.** No declarar una tarea
+- **"Terminado" = lint, typecheck y pruebas pasan**
+  (`npm run lint`, `npm run typecheck`, `npm test`). No declarar una tarea
   terminada sin haberlos corrido.
 - **Nunca commitear `.env.local` ni secretos.** Solo `.env.example`, con los
   valores vacíos.
