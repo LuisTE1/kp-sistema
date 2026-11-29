@@ -53,6 +53,10 @@ repartidor o vendedor. (Todavía no se define modelo de datos.)
 - **La página no guarda datos personales todavía.** No agregar formularios,
   cookies de seguimiento ni almacenamiento de datos de personas sin acordarlo
   primero.
+- **Node 22.18 o superior** (`engines` en `package.json`). El build ejecuta
+  `scripts/assert-env.mjs`, que importa un `.ts` con la carga directa de
+  TypeScript de Node (sin flags desde 22.18). No agregar `"type": "module"`:
+  el aviso "Reparsing as ES module" del build es esperado.
 - `NEXT_PUBLIC_WHATSAPP` (solo dígitos con código de país, p. ej.
   `51987654321`) es obligatoria: el build de producción falla si falta; en
   desarrollo se muestra un error claro.
