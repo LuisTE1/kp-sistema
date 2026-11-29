@@ -5,10 +5,10 @@ import { partner } from "../_content/textos";
 import { Foto } from "./Foto";
 import { Ojo } from "./Ojo";
 
-/** Sé partner: una declaración grande sobre el sol y su botón. */
+/** Sé partner: una declaración grande sobre el cielo y su botón. */
 export function Partner() {
   return (
-    <section id="partner" className="section section--sol" aria-labelledby="partner-titulo">
+    <section id="partner" className="section section--cielo" aria-labelledby="partner-titulo">
       <div className="container partner">
         <div className="partner__text reveal">
           <h2 id="partner-titulo" className="section__title partner__title">

@@ -1,6 +1,6 @@
-/* Hallmark · shape: el recorrido del agua (custom): sol, agua clara, sol, agua profunda, sol, agua profunda · genre: editorial · theme: custom · job: buy · idea: "K&P es el canal que lleva el agua por el desierto de Nasca hasta tu casa" · vibe: "sol de desierto, agua profunda, cercana y clara"
- * paper: oklch(86.1% 0.159 86.4) · accent: oklch(54.4% 0.159 253.3) · display: Rethink Sans 800 · body: Onest · hero: titular sobre el sol, el ojo de agua a la derecha (debajo y cortado como un domo en teléfono), sus anillos se abren una vez al cargar · nav: wordmark y botón de WhatsApp sobre el sol; las anclas en una segunda fila deslizable en teléfono, en línea al centro en escritorio · footer: agua profunda, la marca y su lema, los tres valores en grande y cómo pedir; sin columnas de enlaces · imagery: none (sin fotos de relleno; espacios preparados para bidón, dispensador y entrega que no se muestran vacíos) · signature: el ojo de agua, terrazas concéntricas con agua profunda al centro donde cae una gota; vuelve en el canal de "Cómo pedir", en el 1 gratis del 10 + 1, en "Próximamente" y en "Sé partner"
- * axes: light/grotesk-heavy/chromatic-blue · posture: color-field, el amarillo de marca y el azul profundo se alternan como suelos completos; el azul vivo es solo línea · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · shape: el recorrido del agua (custom): arena, arena clara, arena, mar, cielo, mar · genre: editorial · theme: custom · job: buy · idea: "K&P es el canal que lleva el agua por el desierto de Nasca hasta tu casa" · vibe: "arena y mar de la costa, cercana y clara"
+ * paper: oklch(94.4% 0.027 80.3) · accent: oklch(66.8% 0.110 208.1) · display: Rethink Sans 800 · body: Onest · hero: titular sobre la arena, el ojo de agua a la derecha (debajo y cortado como un domo en teléfono), sus anillos se abren una vez al cargar · nav: wordmark y botón de WhatsApp sobre la arena; las anclas en una segunda fila deslizable en teléfono, en línea al centro en escritorio · footer: agua profunda, la marca y su lema, los tres valores en grande y cómo pedir; sin columnas de enlaces · imagery: none (sin fotos de relleno; espacios preparados para bidón, dispensador y entrega que no se muestran vacíos) · signature: el ojo de agua, terrazas concéntricas con agua profunda al centro donde cae una gota; vuelve en el canal de "Cómo pedir", en el 1 gratis del 10 + 1, en "Próximamente" y en "Sé partner"
+ * axes: light/grotesk-heavy/chromatic-cyan · posture: color-field, arena, cielo y mar profundo se alternan como suelos completos; el turquesa es solo línea y el amarillo solo la gota · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: E, sin fotos ni puntos reales la página depende de la geometría; cada aparición del ojo dice algo (el canal, la recarga gratis, el punto que viene) y ninguna se usa solo para llenar */
 /* Hallmark · answered F8 · dos patrones de scroll: la aparición general y el agua que recorre el canal de "Cómo pedir" · el canal es la idea de la página, el agua que llega a cada paso hasta tu hogar; el ojo y el anillo del 10 + 1 quedan quietos */
 /* Hallmark · dismissed 25 · .canal__texto, .promo-lead__texto, .recarga__texto, .pozo__texto y .prueba__texto son de una o dos frases de la referencia, por eso van desde 28ch */
@@ -240,7 +240,7 @@ html {
 .ojo__terrace { inset: calc((3 - var(--r)) * 10%); border: 2px solid var(--color-accent); }
 .ojo__terrace:nth-child(3) { border-color: var(--color-ink); border-width: 3px; }
 .ojo__water { inset: 29%; background: var(--color-deep); }
-.ojo__drop { inset: 45%; background: var(--color-aqua); }
+.ojo__drop { inset: 45%; background: var(--color-sol); }
 .ojo__ripple { inset: calc(26% - var(--r) * 18%); border: 2px solid var(--color-aqua); }
 
 /* Sobre agua profunda: terrazas aqua y agua en azul vivo. */
@@ -248,7 +248,7 @@ html {
 .ojo--profundo .ojo__terrace:nth-child(3) { border-color: var(--color-aqua); }
 .ojo--profundo .ojo__water { background: var(--color-accent); }
 .ojo--profundo .ojo__ripple { border-color: var(--color-deep-ink); }
-.ojo--profundo .ojo__drop { background: var(--color-deep-ink); }
+.ojo--profundo .ojo__drop { background: var(--color-sol); }
 
 /* Al cargar (héroe): la gota cae y se abren los anillos, una vez, ~0,8 s. */
 .ojo--carga .ojo__terrace { animation: terrace 420ms var(--ease-out) both; animation-delay: calc(260ms + var(--r) * 50ms); }
@@ -271,6 +271,7 @@ html {
 .section { padding-block: var(--section-gap); }
 .section--nube { background: var(--color-paper-3); color: var(--color-ink); }
 .section--sol { background: var(--color-paper); color: var(--color-ink); }
+.section--cielo { background: var(--color-sky); color: var(--color-ink); }
 .section--profundo {
   background: var(--color-deep);
   color: var(--color-deep-ink);
@@ -500,7 +501,7 @@ html {
   gap: var(--space-lg);
 }
 .prueba__texto { max-width: 40ch; font-size: var(--text-lead); line-height: 1.45; }
-.prueba__nota { max-width: 48ch; font-size: var(--text-sm); color: var(--color-aqua); }
+.prueba__nota { max-width: 48ch; font-size: var(--text-sm); color: var(--color-deep-ink-2); }
 
 .proximamente {
   display: flex;
@@ -590,7 +591,7 @@ html {
   font: 800 var(--text-3xl)/0.9 var(--font-outlier);
   letter-spacing: var(--tracking-display);
 }
-.site-footer__lema { margin-top: var(--space-xs); color: var(--color-aqua); }
+.site-footer__lema { margin-top: var(--space-xs); color: var(--color-deep-ink-2); }
 .site-footer__valores {
   display: flex;
   flex-wrap: wrap;
@@ -611,7 +612,7 @@ html {
   padding-top: var(--space-lg);
   border-top: 1px solid color-mix(in oklab, var(--color-deep-ink) 25%, transparent);
   font-size: var(--text-sm);
-  color: var(--color-aqua);
+  color: var(--color-deep-ink-2);
 }
 
 @media (min-width: 60rem) {

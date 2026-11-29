@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  // El amarillo de marca: coincide con el fondo del encabezado.
-  themeColor: "#ffc93c",
+  // Arena: coincide con el fondo del encabezado.
+  themeColor: "#f6ebd9",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

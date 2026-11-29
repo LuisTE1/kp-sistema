@@ -1,7 +1,7 @@
-/* Tokens de la página pública de K&P (dirección "Ojo de agua").
- * Regla de contraste: el amarillo es solo fondo y sobre él solo va azul
- * oscuro (--color-ink 8.45:1). --color-accent (azul vivo) es decorativo:
- * nunca lleva texto sobre el amarillo (3:1). */
+/* Tokens de la página pública de K&P (dirección "Ojo de agua", paleta "Playa").
+ * Regla de contraste: todo texto es mar profundo sobre arena, arena clara o
+ * cielo; o arena clara / arena sobre mar. Turquesa y cielo nunca son texto.
+ * El amarillo es solo un detalle puntual. */
 :root {
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
@@ -20,25 +20,35 @@
   --color-error: oklch(52% 0.19 27);
   --color-success: oklch(50% 0.12 150);
 
-  /* Sol: el desierto de Nasca a mediodía (#FFC93C, amarillo de marca). */
-  --color-paper: oklch(86.1% 0.159 86.4);
-  --color-paper-2: oklch(89.4% 0.139 90.5);
-  /* Nube: agua clara, para secciones de lectura. */
-  --color-paper-3: oklch(98% 0.009 248);
-  /* Azul profundo (#0B2E6B): la tinta de toda la página y el agua del ojo. */
-  --color-ink: oklch(31.8% 0.114 260.8);
-  --color-ink-2: oklch(40% 0.104 260.1);
-  --color-muted: oklch(43.3% 0.072 262.6);
-  --color-rule: oklch(31.8% 0.114 260.8 / 0.28);
-  /* Azul vivo (#1570C9, el #1676D2 de marca apenas más hondo): anillos y detalles, nunca texto sobre el sol. */
-  --color-accent: oklch(54.4% 0.159 253.3);
-  --color-accent-ink: oklch(98% 0.009 248);
-  --color-focus: oklch(31.8% 0.114 260.8);
-  /* Superficie de agua profunda y lo que va encima. */
-  --color-deep: oklch(31.8% 0.114 260.8);
-  --color-deep-ink: oklch(98% 0.009 248);
-  --color-aqua: oklch(84% 0.083 227.3);
-  --color-focus-on-deep: oklch(84% 0.083 227.3);
+  /* Paleta "Playa": la costa de Marcona y Chala.
+   * Arena (#F6EBD9) y arena clara (#FFF8EC) son los fondos; sobre ellos y
+   * sobre cielo solo va mar profundo (9.79, 10.94 y 8.70:1). */
+  --color-paper: oklch(94.4% 0.027 80.3);
+  --color-paper-2: oklch(98.1% 0.018 81.3);
+  --color-paper-3: oklch(98.1% 0.018 81.3);
+  /* Cielo (#BFE6F2): fondo y relleno. Nunca texto. */
+  --color-sky: oklch(90.1% 0.044 218.4);
+  /* Mar profundo (#0B3C5D): texto, botones y el agua del ojo. */
+  --color-ink: oklch(34.3% 0.076 243.9);
+  /* Texto secundario (#2B5A78): 6.28 en arena, 7.01 en arena clara, 5.58 en cielo. */
+  --color-ink-2: oklch(44.8% 0.071 239.1);
+  --color-muted: oklch(44.8% 0.071 239.1);
+  --color-rule: oklch(34.3% 0.076 243.9 / 0.28);
+  /* Turquesa (#1CA7B8): solo líneas y anillos. Nunca texto (2.45:1 en arena). */
+  --color-accent: oklch(66.8% 0.110 208.1);
+  /* Mar más hondo (#072B44): por si algo se escribe sobre turquesa (5.05:1). */
+  --color-accent-ink: oklch(27.9% 0.061 244);
+  --color-focus: oklch(34.3% 0.076 243.9);
+  /* Agua profunda: superficie de mar y lo que va encima. */
+  --color-deep: oklch(34.3% 0.076 243.9);
+  --color-deep-ink: oklch(98.1% 0.018 81.3);
+  /* Texto secundario sobre mar: arena (9.79:1). */
+  --color-deep-ink-2: oklch(94.4% 0.027 80.3);
+  /* Anillos, ondas y rellenos de agua clara: cielo. Nunca texto. */
+  --color-aqua: oklch(90.1% 0.044 218.4);
+  --color-focus-on-deep: oklch(90.1% 0.044 218.4);
+  /* Amarillo de marca (#FFC93C): solo un detalle puntual, la gota. */
+  --color-sol: oklch(86.1% 0.159 86.4);
 
   --font-display: var(--font-rethink), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
