@@ -1,0 +1,81 @@
+/* Tokens de la página pública de K&P (dirección "Ojo de agua").
+ * Regla de contraste: el amarillo es solo fondo y sobre él solo va azul
+ * oscuro (--color-ink 8.45:1). --color-accent (azul vivo) es decorativo:
+ * nunca lleva texto sobre el amarillo (3:1). */
+:root {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display: clamp(2.625rem, 5.5vw + 1rem, 5.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+
+  /* Sol: el desierto de Nasca a mediodía (#FFC93C, amarillo de marca). */
+  --color-paper: oklch(86.1% 0.159 86.4);
+  --color-paper-2: oklch(89.4% 0.139 90.5);
+  /* Nube: agua clara, para secciones de lectura. */
+  --color-paper-3: oklch(98% 0.009 248);
+  /* Azul profundo (#0B2E6B): la tinta de toda la página y el agua del ojo. */
+  --color-ink: oklch(31.8% 0.114 260.8);
+  --color-ink-2: oklch(40% 0.104 260.1);
+  --color-muted: oklch(43.3% 0.072 262.6);
+  --color-rule: oklch(31.8% 0.114 260.8 / 0.28);
+  /* Azul vivo (#1570C9, el #1676D2 de marca apenas más hondo): anillos y detalles, nunca texto sobre el sol. */
+  --color-accent: oklch(54.4% 0.159 253.3);
+  --color-accent-ink: oklch(98% 0.009 248);
+  --color-focus: oklch(31.8% 0.114 260.8);
+  /* Superficie de agua profunda y lo que va encima. */
+  --color-deep: oklch(31.8% 0.114 260.8);
+  --color-deep-ink: oklch(98% 0.009 248);
+  --color-aqua: oklch(84% 0.083 227.3);
+  --color-focus-on-deep: oklch(84% 0.083 227.3);
+
+  --font-display: var(--font-rethink), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-display);
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-card: none;
+  --tracking-display: -0.025em;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --rule-hair: 1px;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
