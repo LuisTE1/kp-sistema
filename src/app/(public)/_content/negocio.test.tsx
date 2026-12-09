@@ -80,9 +80,9 @@ describe("prueba gratis oculta", () => {
 });
 
 describe("lo que nunca se publica", () => {
-  it("ni la presentación de 7 L, ni la alianza sin confirmar", () => {
+  it("ni la presentación de 7 L, ni distintivos de borrador", () => {
     expect(pagina).not.toMatch(/\b7 L\b/);
-    expect(pagina).not.toMatch(/Glen|Borrador/);
+    expect(pagina).not.toMatch(/Borrador/);
   });
 
   it("ni comisiones, ni costos, ni pedidos por día, ni cantidad de dispensadores", () => {

@@ -55,8 +55,9 @@ const FICHAS: readonly FichaAliado[] = [
     nombreCorto: "Glen",
     rubro: "Estudio de belleza",
     beneficio: "10% de descuento en un servicio seleccionado",
-    confirmado: false,
-    // Pendientes: escribe el valor y pon su confirmado en true.
+    confirmado: true,
+    // Confirmado por Luis para la presentación. Pendientes de este aliado:
+    // escribe el valor y pon su confirmado en true.
     imagen: { valor: null, confirmado: false },
     // Cada servicio: { nombre: "…", confirmado: true }.
     servicios: [],

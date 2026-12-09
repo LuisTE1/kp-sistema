@@ -77,8 +77,8 @@ describe("qué aliados se muestran", () => {
     expect(html).toMatch(/<section id="sumate" class="bloque alianzas sumate"/);
   });
 
-  it("hoy en producción no hay ninguno confirmado", async () => {
-    expect(await getAliados({ desarrollo: false })).toEqual([]);
+  it("hoy en producción sale Glen, confirmado por Luis para la presentación", async () => {
+    expect((await getAliados({ desarrollo: false })).map((a) => a.id)).toEqual(["glen"]);
   });
 
   it("en desarrollo se ve lo no confirmado, sin distintivo", () => {

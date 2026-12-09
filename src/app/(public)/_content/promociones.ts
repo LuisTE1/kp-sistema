@@ -82,7 +82,7 @@ const PROMOS: readonly Promo[] = [
     vigencia: { tipo: "fecha", inicio: null, duracionDias: 20 },
     activa: true,
     orden: 2,
-    confirmado: false,
+    confirmado: true,
     cta: "Quiero mi descuento",
     campos: CAMPOS_POR_DEFECTO,
     mensaje:
@@ -98,7 +98,7 @@ const PROMOS: readonly Promo[] = [
     vigencia: { tipo: "fecha", inicio: null, duracionDias: 20 },
     activa: true,
     orden: 3,
-    confirmado: false,
+    confirmado: true,
     cta: "Quiero mi descuento",
     campos: CAMPOS_POR_DEFECTO,
     mensaje: `Hola, soy {nombre} {apellido}. Estuve en Glen y quiero mis ${formatearSoles(200)} de descuento en mi recarga K&P. Te adjunto mi comprobante.`,

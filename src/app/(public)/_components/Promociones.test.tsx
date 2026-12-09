@@ -64,19 +64,20 @@ describe("qué se publica", () => {
     expect(html.indexOf("Primera")).toBeLessThan(html.indexOf("Segunda"));
   });
 
-  it("hoy en producción solo sale el 10+1, sin Glen ni borradores", async () => {
+  it("hoy en producción salen las tres, sin borradores", async () => {
     const visibles = await getPromociones({ ahora: AHORA, desarrollo: false });
-    expect(visibles.map((v) => v.promo.id)).toEqual(["10-mas-1"]);
+    expect(visibles.map((v) => v.promo.id)).toEqual(["10-mas-1", "kp-glen", "glen-kp"]);
     const html = renderToStaticMarkup(<Promociones promos={visibles} />);
     expect(html).toContain("10+1");
-    expect(html).not.toMatch(/Glen|Borrador|Nueva promo|\b7 L\b/);
+    expect(html).toContain("Glen");
+    expect(html).not.toMatch(/Borrador|Nueva promo|\b7 L\b/);
   });
 
   it("una alianza confirmada espera a que su aliado también lo esté", async () => {
     const [, glen] = await getPromociones({ ahora: AHORA, desarrollo: true });
     const [ficha] = await getAliados({ desarrollo: true });
     const confirmada = { ...glen.promo, confirmado: true };
-    expect(pintar([confirmada], false, [ficha])).toBe("");
+    expect(pintar([confirmada], false, [{ ...ficha, confirmado: false }])).toBe("");
     expect(pintar([confirmada], false, [{ ...ficha, confirmado: true }])).toContain(
       "Alianza comercial",
     );
