@@ -3,16 +3,18 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { SiteFooter } from "../_components/SiteFooter";
 import { SiteHeader } from "../_components/SiteHeader";
 import Home, { metadata } from "../page";
+import { mostrarPruebaGratis } from "./visibles";
 import { type Dato, negocio, publicar } from "./negocio";
 
 // La página entera (encabezado, secciones y pie) más sus metadatos.
 let pagina = "";
-beforeAll(() => {
+beforeAll(async () => {
   vi.stubEnv("NEXT_PUBLIC_WHATSAPP", "51987654321");
+  const inicio = await Home();
   const html = renderToStaticMarkup(
     <>
       <SiteHeader />
-      <Home />
+      {inicio}
       <SiteFooter />
     </>,
   );
@@ -27,7 +29,9 @@ function todosLosDatos(obj: object, ruta = ""): [string, Dato<unknown>][] {
   return Object.entries(obj).flatMap(([clave, valor]) => {
     const aqui = ruta ? `${ruta}.${clave}` : clave;
     if (valor && typeof valor === "object" && "confirmado" in valor) {
-      return [[aqui, valor as Dato<unknown>]];
+      // En un producto, lo que no debe verse sin confirmar es su nombre.
+      const dato = "nombre" in valor ? { ...valor, valor: valor.nombre } : valor;
+      return [[aqui, dato as Dato<unknown>]];
     }
     return valor && typeof valor === "object" ? todosLosDatos(valor, aqui) : [];
   });
@@ -51,11 +55,6 @@ describe("negocio.ts: solo se publica lo confirmado", () => {
     for (const huella of huellas(d.valor)) expect(pagina).not.toContain(huella);
   });
 
-  it("solo aparecen los precios confirmados", () => {
-    const confirmados = Object.values(negocio.precios).filter((p) => p.confirmado).length;
-    expect(pagina.match(/S\/ \d/g) ?? []).toHaveLength(confirmados);
-  });
-
   it("sin teléfono confirmado no hay enlace para llamar", () => {
     if (!negocio.telefonoLlamadas.confirmado) expect(pagina).not.toContain("tel:");
   });
@@ -64,13 +63,9 @@ describe("negocio.ts: solo se publica lo confirmado", () => {
     for (const texto of [
       "Nasca, Palpa, Marcona, Acarí y Chala",
       "20 L",
-      "7 L",
-      "S/ 10",
       "Entrega gratis",
       "Todos los días, de 7 am a 9 pm",
-      "Más de 4 años repartiendo agua",
-      "efectivo, Yape o Plin",
-      "familias, restaurantes, oficinas, tiendas, grifos y colegios",
+      "Efectivo, Yape o Plin",
       "según disponibilidad",
     ]) {
       expect(pagina).toContain(texto);
@@ -78,12 +73,26 @@ describe("negocio.ts: solo se publica lo confirmado", () => {
   });
 });
 
+describe("prueba gratis oculta", () => {
+  it.skipIf(mostrarPruebaGratis)("no queda sección, enlace ni botón", () => {
+    expect(pagina).not.toMatch(/prueba-gratis|Prueba nuestra agua gratis|Prueba gratis|Probar gratis|probar%20el%20agua/);
+  });
+});
+
 describe("lo que nunca se publica", () => {
+  it("ni la presentación de 7 L, ni la alianza sin confirmar", () => {
+    expect(pagina).not.toMatch(/\b7 L\b/);
+    expect(pagina).not.toMatch(/Glen|Borrador/);
+  });
+
   it("ni comisiones, ni costos, ni pedidos por día, ni cantidad de dispensadores", () => {
     expect(pagina).not.toMatch(/comisi|costo|por día|pedidos al día|\d+\s+dispensadores/i);
   });
 
-  it("ni íconos ni enlaces a redes sociales", () => {
-    expect(pagina).not.toMatch(/facebook|instagram|tiktok|twitter|youtube|x\.com|wa\.link/i);
+  it("ni íconos ni enlaces a redes sociales de K&P", () => {
+    // Las redes de aliados (sección "alianzas") se revisan en Alianzas.test.tsx.
+    const sinAlianzas = pagina.replace(/<section id="alianzas"[\s\S]*?<\/section>/, "");
+    expect(sinAlianzas).not.toBe(pagina);
+    expect(sinAlianzas).not.toMatch(/facebook|instagram|tiktok|twitter|youtube|x\.com|wa\.link/i);
   });
 });

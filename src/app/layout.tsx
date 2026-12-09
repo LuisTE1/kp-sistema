@@ -1,8 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Onest, Rethink_Sans } from "next/font/google";
+import { Anton, Onest, Rethink_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Rethink_Sans({
+// Títulos y cifras grandes. next/font define --font-display directamente, para
+// que no dependa de que la hoja de Tailwind esté recién compilada.
+const titulos = Anton({
+  variable: "--font-display",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Bebas Neue", "Impact", "sans-serif"],
+});
+
+// Marca "K&P" y algunos detalles que no son títulos.
+const marca = Rethink_Sans({
   variable: "--font-rethink",
   subsets: ["latin"],
   display: "swap",
@@ -22,13 +34,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  // Arena: coincide con el fondo del encabezado.
+  // Arena: el color base de la página.
   themeColor: "#f6ebd9",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-PE" className={`${display.variable} ${body.variable}`}>
+    <html lang="es-PE" className={`${titulos.variable} ${marca.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -7,6 +7,12 @@
   --foreground: oklch(31.8% 0.114 260.8);
 }
 
+/* Registra la utilidad `font-display`. La variable la pone next/font en
+ * layout.tsx; aquí no se declara nada (`reference`). */
+@theme inline reference {
+  --font-display: var(--font-display);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

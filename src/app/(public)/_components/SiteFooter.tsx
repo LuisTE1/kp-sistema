@@ -1,12 +1,12 @@
-import { WhatsAppButton } from "@/modules/whatsapp";
-import { mensajes } from "../_content/mensajes";
+import { whatsappLinkTo } from "@/modules/whatsapp";
+import { creditos } from "../_content/creditos";
 import { pie } from "../_content/textos";
 
-/** "900111222" → "900 111 222" (espacios que no se parten). */
+/** Un celular en grupos de tres cifras, con espacios que no se parten. */
 const formatearTelefono = (t: string) =>
   t.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
 
-/** Pie sobre agua profunda: la marca y su lema, y cómo pedir. Sin redes sociales. */
+/** Pie sobre agua profunda: la marca, su lema y el reparto. Sin redes sociales. */
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -48,12 +48,32 @@ export function SiteFooter() {
               </a>
             </p>
           )}
-          <WhatsAppButton message={mensajes.pedido} className="btn btn--on-deep">
-            {pie.boton}
-          </WhatsAppButton>
         </div>
 
-        <p className="site-footer__cierre">{pie.cierre}</p>
+        <div className="site-footer__cierre">
+          <p className="site-footer__creditos">
+            <span>
+              {pie.desarrollado} {creditos.nombre}
+            </span>
+            <span className="site-footer__punto" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href={whatsappLinkTo(creditos.whatsapp, creditos.mensaje)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp de ${creditos.nombre} ${pie.nuevaPestana}`}
+            >
+              WhatsApp
+            </a>
+            <span className="site-footer__punto" aria-hidden="true">
+              ·
+            </span>
+            <a href={`mailto:${creditos.email}?subject=${encodeURIComponent(creditos.asunto)}`}>
+              {creditos.email}
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

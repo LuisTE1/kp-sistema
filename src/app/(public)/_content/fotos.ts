@@ -12,11 +12,28 @@ export type Foto = {
   height: number;
 };
 
-export const fotos: Record<"bidon" | "dispensador" | "entrega", Foto | null> = {
-  /** Va en Promociones, junto a la recarga de bidón. */
+/** Imagen de una promo o de un aliado: se recorta a 16:9, sin medidas fijas. */
+export type Imagen = Pick<Foto, "src" | "alt">;
+
+export const fotos: Record<
+  "bidon" | "dispensador" | "entrega" | "heroFondo" | "repartidora" | "logo",
+  Foto | null
+> = {
+  /** Fondo de la portada: public/brand/hero-fondo.jpg */
+  heroFondo: { src: "/brand/hero-fondo.jpg", alt: "", width: 1086, height: 640 },
+  /** Camión y repartidora de la portada. width y height: los del archivo. */
+  repartidora: {
+    src: "/brand/repartidora-camion.png",
+    alt: "Repartidora de K&P junto a su camión de reparto, cargado de bidones",
+    width: 1200,
+    height: 896,
+  },
+  /** Logo de la barra: public/brand/logo-kp.png. Sin él se escribe "K&P". */
+  logo: null,
+  /** Sin lugar en la página desde que salió el bloque de recarga. */
   bidon: null,
-  /** Va en "Sé partner". */
-  dispensador: null,
+  /** Bloque "ser aliado". PNG con fondo transparente. */
+  dispensador: { src: "/brand/dispensador.png", alt: "Dispensador de agua", width: 361, height: 766 },
   /** Va en "Cómo pedir". */
   entrega: null,
 };

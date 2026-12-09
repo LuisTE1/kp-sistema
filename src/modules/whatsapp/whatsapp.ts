@@ -21,15 +21,31 @@ export function parseWhatsAppNumber(raw: string | undefined): string {
   return value;
 }
 
-/** Enlace de WhatsApp (`wa.me`) al número de K&P con el mensaje ya codificado. */
-export function whatsappLink(message: string): string {
+/** Solo dígitos, con código de país. */
+export function esNumeroWhatsApp(number: string): boolean {
+  return NUMBER_PATTERN.test(number);
+}
+
+function buildLink(number: string, message: string): string {
   const text = message.trim();
   if (!text) {
-    throw new Error("whatsappLink necesita un mensaje que no esté vacío.");
+    throw new Error("El enlace de WhatsApp necesita un mensaje que no esté vacío.");
   }
-  // Acceso literal: Next solo sustituye NEXT_PUBLIC_* escritas así.
-  const number = parseWhatsAppNumber(process.env.NEXT_PUBLIC_WHATSAPP);
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+}
+
+/** Enlace de WhatsApp (`wa.me`) al número de K&P con el mensaje ya codificado. */
+export function whatsappLink(message: string): string {
+  // Acceso literal: Next solo sustituye NEXT_PUBLIC_* escritas así.
+  return buildLink(parseWhatsAppNumber(process.env.NEXT_PUBLIC_WHATSAPP), message);
+}
+
+/** Enlace al número de un tercero (un aliado). El de K&P nunca va por aquí. */
+export function whatsappLinkTo(number: string, message: string): string {
+  if (!esNumeroWhatsApp(number)) {
+    throw new Error("El número del aliado debe tener solo dígitos, con código de país.");
+  }
+  return buildLink(number, message);
 }
 
 /** Para herramientas de build: falla si la configuración no es válida. */

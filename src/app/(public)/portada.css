@@ -1,0 +1,378 @@
+/* Cabecera y portada. Lo importa kp.css.
+ *
+ * Dos modos, con la misma condición en la barra y en la portada:
+ * - Lado a lado: 700 px o más de ancho y proporción de 1.1 o más.
+ * - Apilado (el resto): texto arriba y camión abajo, todo medido en --u. */
+:root {
+  --alto-cabecera: 76px;
+  /* Margen lateral de la barra y de la portada. */
+  --margen-portada: clamp(20px, 6.7vw, 96px);
+  /* Blanco sobre la foto y azul noche del velo (en canales, para la opacidad). */
+  --color-sobre-foto: #fff;
+  --velo: 5 10 40;
+  /* Sellos, estado del horario y sombra de contacto bajo las ruedas. */
+  --color-sello: rgb(255 255 255 / 0.12);
+  --color-abierto: #4fb02e;
+  --color-abierto-halo: rgb(79 176 46 / 0.28);
+  --color-cerrado: #9aa3b5;
+  --color-sombra: rgb(0 0 0 / 0.35);
+  /* Barra sobre las demás secciones: marino casi sólido. */
+  --color-barra: rgb(10 23 85 / 0.97);
+}
+@media (min-width: 43.75rem) and (min-aspect-ratio: 11/10) and (min-height: 31.01rem) { :root { --alto-cabecera: 88px; } }
+
+.ancho-portada { width: 100%; max-width: 1680px; margin-inline: auto; padding-inline: var(--margen-portada); }
+
+/* La barra es fija: las anclas y lo que recibe el foco dejan su espacio. */
+main section[id]:not(#inicio),
+main :is(a, button, input, [tabindex]) { scroll-margin-top: var(--alto-cabecera); }
+
+/* ---------- Botón sobre fondo oscuro ---------- */
+
+.boton-noche {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 1.5px solid var(--color-sky);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-sobre-foto);
+  font: 600 var(--text-md)/1 var(--font-body);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.boton-noche:hover { background: color-mix(in oklab, var(--color-ink) 82%, var(--color-sky)); }
+.boton-noche:active { transform: translateY(1px); }
+.boton-noche--grande { min-height: 56px; padding: 0 var(--space-xl); font-size: var(--text-lg); }
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  --color-focus: var(--color-focus-on-deep);
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-sticky-nav);
+  box-sizing: border-box;
+  max-width: 100%;
+  border-bottom: 1px solid transparent;
+  color: var(--color-sobre-foto);
+}
+.cabecera--viva {
+  position: fixed;
+  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.cabecera--fondo {
+  border-bottom-color: color-mix(in srgb, var(--color-sky) 20%, transparent);
+  background-color: var(--color-barra);
+}
+.cabecera--oculta { transform: translateY(-100%); }
+/* Con el teclado dentro, la barra no se esconde. */
+.cabecera--oculta:has(:focus-visible) { transform: none; }
+
+.cabecera__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--alto-cabecera);
+}
+
+.marca {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-height: 44px;
+  justify-content: center;
+  text-decoration: none;
+}
+.marca__nombre { font: 400 clamp(32px, 2.8vw, 44px)/0.95 var(--font-display); }
+.marca__logo { width: auto; height: 40px; }
+.marca__linea { font-size: clamp(13px, 1vw, 15px); line-height: 1.2; white-space: nowrap; }
+
+.cabecera ul { margin: 0; padding: 0; list-style: none; }
+.cabecera__nav { display: none; }
+.cabecera__enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.cabecera__enlace:hover { text-decoration-color: currentColor; }
+
+.cabecera__acciones { display: flex; align-items: center; gap: var(--space-xs); }
+
+.cabecera__menu {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.cabecera__menu svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.menu {
+  --color-focus: var(--color-focus-on-deep);
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(18rem, 100%);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-deep);
+  color: var(--color-sobre-foto);
+  overscroll-behavior: contain;
+}
+.menu::backdrop { background: rgb(var(--velo) / 0.6); }
+.menu__panel { display: flex; flex-direction: column; gap: var(--space-md); min-height: 100%; padding: var(--space-md); }
+.menu__cerrar { align-self: flex-end; }
+.menu .cabecera__enlace { min-height: 52px; font-size: var(--text-lg); }
+.menu__accion .boton-noche { width: 100%; }
+html:has(.menu[open]) { overflow: hidden; }
+
+/* Apilado: logo y hamburguesa; "Pedir por WhatsApp" va dentro del menú. */
+@media not all and (min-width: 43.75rem) and (min-aspect-ratio: 11/10) {
+  :root {
+    --u: clamp(2.7px, min(1vw, 0.46svh), 4.2px);
+    --alto-cabecera: calc(5 * var(--u) + max(44px, 13.4 * var(--u)));
+  }
+  .cabecera__barra { align-items: flex-start; min-height: var(--alto-cabecera); padding: calc(4 * var(--u)) calc(4 * var(--u)) 0; }
+  .marca { gap: calc(0.6 * var(--u)); }
+  .marca__nombre { font-size: calc(9 * var(--u)); }
+  .marca__linea { font-size: calc(3.1 * var(--u)); }
+}
+
+@media (min-width: 43.75rem) and (min-aspect-ratio: 11/10) {
+  .cabecera__barra { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .marca { justify-self: start; }
+  .cabecera__nav { display: block; }
+  .cabecera__nav ul { display: flex; gap: clamp(16px, 2.6vw, 40px); }
+  .cabecera__acciones { justify-self: end; }
+  .cabecera__menu, .menu { display: none; }
+}
+
+/* ---------- Portada ---------- */
+
+/* Mide siempre una pantalla: nada la estira y lo siguiente se ve al bajar.
+ * Todo escala con el ancho y el alto de la pantalla. Capas: paisaje (0),
+ * camión (1), degradado (2) y texto (3). */
+.portada {
+  --color-focus: var(--color-focus-on-deep);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  background: var(--color-deep);
+  color: var(--color-sobre-foto);
+}
+
+/* ----- Texto ----- */
+
+.portada__lectura { position: relative; z-index: 3; }
+.portada__marco { padding-top: calc(var(--alto-cabecera) + 4px); }
+.portada__texto { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(7px, 1.35svh, 18px); }
+/* Doble clase: manda sobre la regla general de títulos de kp.css. */
+.portada .portada__titulo {
+  line-height: 0.95;
+  text-shadow: 0 2px 18px rgb(var(--velo) / 0.45);
+}
+.portada__lema { max-width: 32ch; font-size: clamp(16px, 1.6vw, 24px); line-height: 1.4; text-shadow: 0 1px 8px rgb(var(--velo) / 0.7); }
+/* Botón, etiqueta de entrega y estado. El ::after es un salto de línea: según
+ * el modo cae tras el botón o tras la etiqueta. */
+.portada__acciones { display: flex; flex-wrap: wrap; align-items: center; }
+.portada__acciones::after { content: ""; flex-basis: 100%; }
+
+.sello {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 1em;
+  border: 1px solid var(--color-sky);
+  border-radius: var(--radius-pill);
+  background: var(--color-sello);
+  font-size: clamp(11px, 0.95vw, 14px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sello svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* La altura se reserva: el texto llega al cargar y nada salta. */
+.horario-vivo { display: flex; align-items: center; gap: 10px; min-height: 1.5em; padding-left: 4px; font-size: clamp(14px, 1.1vw, 16px); font-weight: 600; text-shadow: 0 1px 8px rgb(var(--velo) / 0.9); }
+.horario-vivo__punto { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--color-cerrado); }
+.horario-vivo--abierto .horario-vivo__punto { background: var(--color-abierto); box-shadow: 0 0 0 4px var(--color-abierto-halo); }
+
+/* ----- Degradado y escena ----- */
+
+.portada__velo { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+
+.portada__escena { position: absolute; inset: 0; }
+.portada__paisaje { position: absolute; right: 0; bottom: 0; left: 0; z-index: 0; }
+.portada__fondo { object-fit: cover; }
+.portada__vehiculo { position: absolute; inset: 0; z-index: 1; }
+.vehiculo { position: absolute; right: 0; aspect-ratio: var(--proporcion); }
+/* Sombra de contacto bajo el chasis, siguiendo la línea de las ruedas. */
+.vehiculo::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  bottom: 4%;
+  width: 86%;
+  height: 12%;
+  border-radius: 50%;
+  background: var(--color-sombra);
+  filter: blur(10px);
+  transform: rotate(-9deg);
+}
+.portada__persona { position: relative; width: 100%; height: 100%; }
+
+/* ----- Apilado: texto arriba y camión abajo ----- */
+
+/* Todo son múltiplos de --u, que sale del ancho y del alto: en pantallas bajas
+ * se comprime todo a la vez. */
+@media not all and (min-width: 43.75rem) and (min-aspect-ratio: 11/10) {
+  .portada { --tw: min(108vw, 64svh); }
+
+  /* El texto se centra entre la barra y el techo del camión. */
+  .portada__lectura {
+    position: absolute;
+    top: var(--alto-cabecera);
+    right: 0;
+    bottom: calc(var(--tw) / var(--proporcion));
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+  }
+  .portada .portada__marco { padding: 0 calc(4 * var(--u)); }
+  .portada__texto { gap: 0; }
+
+  /* Dos líneas. La primera llena cerca del 88 % del ancho; en ventanas anchas
+   * manda el tope de 14u. */
+  .portada .portada__titulo {
+    max-width: 7.2em;
+    font-size: min((100vw - 8 * var(--u)) * 0.129, 14 * var(--u));
+    line-height: 1;
+  }
+  .portada__lema {
+    max-width: 21.5em;
+    margin-top: calc(4.6 * var(--u));
+    color: color-mix(in srgb, var(--color-sobre-foto) 90%, transparent);
+    font-size: calc(3.85 * var(--u));
+    line-height: 1.45;
+  }
+
+  .portada__acciones { align-self: stretch; column-gap: calc(2.5 * var(--u)); margin-top: calc(5.6 * var(--u)); }
+  .portada .boton-noche--grande {
+    order: 1;
+    max-width: 60%;
+    /* Nunca menos de 44 px: es lo mínimo para tocarlo con el dedo. */
+    min-height: max(44px, 12 * var(--u));
+    padding-inline: calc(6 * var(--u));
+    font-size: calc(4 * var(--u));
+  }
+  .portada__acciones::after { order: 2; }
+  .portada__acciones .sello { order: 3; height: calc(6.5 * var(--u)); margin-top: calc(3.1 * var(--u)); padding-block: 0; font-size: calc(2.7 * var(--u)); }
+  .horario-vivo { order: 4; gap: calc(2 * var(--u)); margin-top: calc(3.1 * var(--u)); padding-left: var(--u); font-size: calc(3.1 * var(--u)); }
+  .horario-vivo__punto { width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); }
+  .horario-vivo--abierto .horario-vivo__punto { box-shadow: 0 0 0 var(--u) var(--color-abierto-halo); }
+
+  /* De arriba abajo; a partir del 70 % del alto la escena queda limpia. */
+  .portada__velo { background: linear-gradient(180deg, rgb(var(--velo) / 0.92) 0, rgb(var(--velo) / 0.7) 40%, transparent 70%); }
+
+  /* El paisaje se mide con el camión: montañas detrás, camino bajo las ruedas. */
+  .portada__paisaje {
+    height: calc(var(--tw) / var(--proporcion) * 2);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, black 30%);
+    mask-image: linear-gradient(180deg, transparent 0, black 30%);
+  }
+  .portada__fondo { object-position: 33% 100%; }
+
+  /* Abajo a la derecha; fuera queda solo la cola de la caja. */
+  .vehiculo { right: calc(var(--tw) * -0.16); bottom: 0; width: var(--tw); }
+}
+
+/* Apilado pero apaisado (teléfono girado, menos de 700 px): el texto queda a la
+ * izquierda del camión y necesita su propio velo para leerse. */
+@media (max-width: 43.74rem) and (min-aspect-ratio: 11/10) {
+  .portada__velo {
+    background:
+      linear-gradient(90deg, rgb(var(--velo) / 0.6) 0, rgb(var(--velo) / 0.45) 50%, transparent 68%),
+      linear-gradient(180deg, rgb(var(--velo) / 0.92) 0, rgb(var(--velo) / 0.7) 40%, transparent 70%);
+  }
+}
+
+/* ----- Lado a lado: texto a la izquierda y camión a la derecha ----- */
+
+@media (min-width: 43.75rem) and (min-aspect-ratio: 11/10) {
+  .portada__lectura { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .portada__marco { display: flex; flex: 1; flex-direction: column; justify-content: center; padding-block: var(--alto-cabecera) 8px; }
+  .portada .portada__titulo { max-width: 7.4em; font-size: min(clamp(56px, 7.8vw, 128px), 13svh); }
+
+  /* Botón, etiqueta y estado también tienen tope por alto, para ventanas bajas. */
+  .portada__acciones { column-gap: clamp(8px, 1.2vw, 16px); }
+  .portada .boton-noche--grande {
+    order: 1;
+    min-height: min(clamp(52px, 4.2vw, 64px), max(44px, 7.5svh));
+    padding-inline: clamp(20px, 2.2vw, 36px);
+    font-size: min(clamp(17px, 1.4vw, 20px), max(15px, 2.6svh));
+  }
+  .portada__acciones .sello { order: 2; font-size: min(clamp(11px, 0.95vw, 14px), max(11px, 1.7svh)); }
+  .portada__acciones::after { order: 3; }
+  .horario-vivo { order: 4; margin-top: clamp(7px, 1.35svh, 18px); font-size: min(clamp(14px, 1.1vw, 16px), max(12px, 2svh)); }
+
+  /* De izquierda a derecha, medido sobre el ancho del contenido (1680 px). Se
+   * apaga poco a poco: si se corta antes, el cielo hace un halo claro. */
+  .portada__velo {
+    --desde: max(0px, 50% - 840px);
+    --ancho: min(100%, 1680px);
+    background:
+      linear-gradient(0deg, rgb(var(--velo) / 0.25) 0, transparent 30%),
+      linear-gradient(180deg, rgb(var(--velo) / 0.55) 0, transparent 160px),
+      linear-gradient(90deg,
+        rgb(var(--velo) / 0.88) var(--desde),
+        rgb(var(--velo) / 0.74) calc(var(--desde) + var(--ancho) * 0.3),
+        rgb(var(--velo) / 0.5) calc(var(--desde) + var(--ancho) * 0.5),
+        rgb(var(--velo) / 0.3) calc(var(--desde) + var(--ancho) * 0.65),
+        rgb(var(--velo) / 0.14) calc(var(--desde) + var(--ancho) * 0.79),
+        rgb(var(--velo) / 0.04) calc(var(--desde) + var(--ancho) * 0.9),
+        transparent calc(var(--desde) + var(--ancho)));
+  }
+
+  .portada__paisaje { top: 0; }
+  .portada__fondo { object-position: center; }
+  .portada__vehiculo { max-width: 1920px; margin-inline: auto; }
+  /* Abajo a la derecha; el frente queda cerca del 48 % del ancho. El margen
+   * transparente de la foto sale de la pantalla. El último límite solo actúa
+   * en ventanas muy chatas. */
+  .vehiculo {
+    right: 0;
+    bottom: 3%;
+    width: min(clamp(440px, 55vw, 1000px), (100svh - var(--alto-cabecera)) * var(--proporcion) * 1.1);
+    transform: translateX(2.8%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera--viva, .boton-noche { transition: none; }
+  .boton-noche:active { transform: none; }
+}

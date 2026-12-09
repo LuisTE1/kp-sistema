@@ -1,2 +1,2 @@
 export { WhatsAppButton } from "./WhatsAppButton";
-export { whatsappLink } from "./whatsapp";
+export { esNumeroWhatsApp, whatsappLink, whatsappLinkTo } from "./whatsapp";

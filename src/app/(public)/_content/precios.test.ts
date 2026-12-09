@@ -18,7 +18,9 @@ describe("formatearSoles", () => {
     expect(() => formatearSoles(10.5)).toThrow(/céntimos enteros/);
   });
 
-  it("la recarga de 20 L cuesta S/ 10 (1000 céntimos) y está confirmada", () => {
-    expect(negocio.precios[20]).toEqual({ valor: 1000, confirmado: true });
+  it("el bidón de 20 L cuesta S/ 10 (1000 céntimos) y está confirmado", () => {
+    expect(negocio.productos).toEqual([
+      { id: "bidon-20", nombre: "Bidón de 20\u00a0L", precio: 1000, confirmado: true },
+    ]);
   });
 });

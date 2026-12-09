@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/assert-env.mjs && next build",
+    "build": "node scripts/assert-env.mjs && node scripts/avisar-pendientes.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",

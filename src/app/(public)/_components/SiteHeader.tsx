@@ -1,32 +1,46 @@
+import Image from "next/image";
 import { WhatsAppButton } from "@/modules/whatsapp";
+import { fotos } from "../_content/fotos";
 import { mensajes } from "../_content/mensajes";
 import { encabezado } from "../_content/textos";
+import { Cabecera } from "./cabecera/Cabecera";
 
-export function SiteHeader() {
+/** @param hayPromos Sin promos vigentes la sección no existe, ni su enlace. */
+export function SiteHeader({ hayPromos = true }: { hayPromos?: boolean }) {
+  const enlaces = encabezado.enlaces.filter((e) => hayPromos || e.href !== "#promos");
+  const pedir = `${encabezado.botonCorto} ${encabezado.botonResto}`;
+
   return (
-    <header className="site-header">
-      <div className="container site-header__bar">
-        <a href="#inicio" className="wordmark" aria-label={encabezado.marcaEtiqueta}>
-          <span className="wordmark__name" translate="no">
-            {encabezado.marca}
-          </span>
-          <span className="wordmark__line">{encabezado.linea}</span>
+    <Cabecera
+      enlaces={enlaces}
+      textos={{
+        nav: encabezado.navEtiqueta,
+        abrir: encabezado.abrirMenu,
+        cerrar: encabezado.cerrarMenu,
+      }}
+      marca={
+        <a href="#inicio" className="marca" aria-label={encabezado.marcaEtiqueta}>
+          {fotos.logo ? (
+            <Image
+              src={fotos.logo.src}
+              alt={fotos.logo.alt}
+              width={fotos.logo.width}
+              height={fotos.logo.height}
+              className="marca__logo"
+            />
+          ) : (
+            <span className="marca__nombre" translate="no">
+              {encabezado.marca}
+            </span>
+          )}
+          <span className="marca__linea">{encabezado.linea}</span>
         </a>
-        <nav className="site-nav" aria-label={encabezado.navEtiqueta}>
-          <ul className="site-nav__list">
-            {encabezado.enlaces.map((enlace) => (
-              <li key={enlace.href}>
-                <a href={enlace.href} className="site-nav__link">
-                  {enlace.texto}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <WhatsAppButton message={mensajes.pedido} className="btn btn--header">
-          {encabezado.boton}
+      }
+      accionMenu={
+        <WhatsAppButton message={mensajes.pedido} className="boton-noche">
+          {pedir}
         </WhatsAppButton>
-      </div>
-    </header>
+      }
+    />
   );
 }

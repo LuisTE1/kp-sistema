@@ -1,6 +1,7 @@
 /* Tokens de la página pública de K&P (dirección "Ojo de agua", paleta "Playa").
  * Regla de contraste: todo texto es mar profundo sobre arena, arena clara o
- * cielo; o arena clara / arena sobre mar. Turquesa y cielo nunca son texto.
+ * cielo; o arena clara / arena sobre mar. Turquesa nunca es texto; cielo solo
+ * sobre mar (detalles de las tarjetas de promo). Las tarjetas son blancas.
  * El amarillo es solo un detalle puntual. */
 :root {
   --text-xs: 0.8125rem;
@@ -26,7 +27,15 @@
   --color-paper: oklch(94.4% 0.027 80.3);
   --color-paper-2: oklch(98.1% 0.018 81.3);
   --color-paper-3: oklch(98.1% 0.018 81.3);
-  /* Cielo (#BFE6F2): fondo y relleno. Nunca texto. */
+  /* Mar claro (#12486E): solo el bloque de alianzas. */
+  --color-mar-claro: #12486e;
+  /* Tarjetas de promo: blanco, borde arena y sombra de mar. */
+  --color-card: #fff;
+  --color-card-rule: #e3d2b4;
+  --shadow-promo: 0 12px 32px rgb(11 60 93 / 0.1);
+  /* Hielo: el panel donde aún no hay imagen. */
+  --color-hielo: #e6f5fa;
+  /* Cielo (#BFE6F2): fondo y relleno; como texto, solo sobre mar. */
   --color-sky: oklch(90.1% 0.044 218.4);
   /* Mar profundo (#0B3C5D): texto, botones y el agua del ojo. */
   --color-ink: oklch(34.3% 0.076 243.9);
@@ -50,9 +59,10 @@
   /* Amarillo de marca (#FFC93C): solo un detalle puntual, la gota. */
   --color-sol: oklch(86.1% 0.159 86.4);
 
-  --font-display: var(--font-rethink), ui-sans-serif, system-ui, sans-serif;
+  /* --font-display (Anton, títulos y cifras) la define next/font en app/layout.tsx. */
+  --font-marca: var(--font-rethink), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: var(--font-display);
+  --font-outlier: var(--font-marca);
   --radius-card: 20px;
   --radius-pill: 999px;
   --shadow-card: none;

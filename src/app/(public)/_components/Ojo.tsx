@@ -6,8 +6,6 @@ const r = (n: number) => ({ "--r": n }) as CSSProperties;
 type OjoProps = {
   /** "sol": sobre amarillo. "profundo": sobre azul profundo. */
   tono?: "sol" | "profundo";
-  /** "carga": se abre una vez al cargar (héroe). "quieto": sin animación propia (entra con la sección). */
-  animacion?: "carga" | "quieto";
   className?: string;
 };
 
@@ -16,8 +14,8 @@ type OjoProps = {
  * (idea de los puquios de Nasca, solo como geometría) con agua al centro,
  * donde cae una gota y se abren sus anillos. Es decorativo.
  */
-export function Ojo({ tono = "sol", animacion = "quieto", className }: OjoProps) {
-  const clases = ["ojo", `ojo--${tono}`, `ojo--${animacion}`, className]
+export function Ojo({ tono = "sol", className }: OjoProps) {
+  const clases = ["ojo", `ojo--${tono}`, className]
     .filter(Boolean)
     .join(" ");
   return (

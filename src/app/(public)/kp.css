@@ -1,18 +1,26 @@
-/* Hallmark · shape: el recorrido del agua (custom): arena, arena clara, arena, mar, cielo, mar · genre: editorial · theme: custom · job: buy · idea: "K&P es el canal que lleva el agua por el desierto de Nasca hasta tu casa" · vibe: "arena y mar de la costa, cercana y clara"
- * paper: oklch(94.4% 0.027 80.3) · accent: oklch(66.8% 0.110 208.1) · display: Rethink Sans 800 · body: Onest · hero: titular sobre la arena, el ojo de agua a la derecha (debajo y cortado como un domo en teléfono), sus anillos se abren una vez al cargar · nav: wordmark y botón de WhatsApp sobre la arena; las anclas en una segunda fila deslizable en teléfono, en línea al centro en escritorio · footer: agua profunda, la marca y su lema, los tres valores en grande y cómo pedir; sin columnas de enlaces · imagery: none (sin fotos de relleno; espacios preparados para bidón, dispensador y entrega que no se muestran vacíos) · signature: el ojo de agua, terrazas concéntricas con agua profunda al centro donde cae una gota; vuelve en el canal de "Cómo pedir", en el 1 gratis del 10 + 1, en "Próximamente" y en "Sé partner"
- * axes: light/grotesk-heavy/chromatic-cyan · posture: color-field, arena, cielo y mar profundo se alternan como suelos completos; el turquesa es solo línea y el amarillo solo la gota · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: E, sin fotos ni puntos reales la página depende de la geometría; cada aparición del ojo dice algo (el canal, la recarga gratis, el punto que viene) y ninguna se usa solo para llenar */
-/* Hallmark · answered F8 · dos patrones de scroll: la aparición general y el agua que recorre el canal de "Cómo pedir" · el canal es la idea de la página, el agua que llega a cada paso hasta tu hogar; el ojo y el anillo del 10 + 1 quedan quietos */
-/* Hallmark · dismissed 25 · .canal__texto, .promo-lead__texto, .recarga__texto, .pozo__texto y .prueba__texto son de una o dos frases de la referencia, por eso van desde 28ch */
+/* Hallmark · shape: el recorrido del agua (custom): arena, mar, arena clara, arena, arena clara, mar, mar · genre: editorial · theme: custom · job: buy · idea: "K&P es el canal que lleva el agua por el desierto de Nasca hasta tu casa" · vibe: "arena y mar de la costa, cercana y clara"
+ * paper: oklch(94.4% 0.027 80.3) · accent: oklch(66.8% 0.110 208.1) · display: Anton en mayúsculas · body: Onest · hero: paisaje al atardecer a sangre, velo azul noche, titular en dos líneas a la izquierda (tres en teléfono) y repartidora en moto grande, cortada por el borde inferior (encargo "Opción 4") · nav: fija y transparente sobre la portada, se esconde al bajar y vuelve con fondo marino sólido al subir o al llegar por un enlace; menú lateral en teléfono · footer: agua profunda, la marca y su lema, los tres valores en grande y el reparto; sin columnas de enlaces · imagery: none (sin fotos de relleno; foto del dispensador en el bloque de alianzas; espacios preparados para fotos propias que no se muestran vacíos) · signature: el ojo de agua, terrazas concéntricas con agua profunda al centro donde cae una gota; vuelve en el canal de "Cómo pedir", y en "Próximamente"
+ * axes: light/grotesk-heavy/chromatic-cyan · posture: color-field, arena, arena clara y mar profundo se alternan como suelos completos; el turquesa es solo línea y el amarillo solo la gota · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: E, sin fotos ni puntos reales la página depende de la geometría; cada aparición del ojo dice algo (el canal y el punto que viene) y ninguna se usa solo para llenar */
+/* Hallmark · answered F8 · dos patrones de scroll: la aparición general y el agua que recorre el canal de "Cómo pedir" · el canal es la idea de la página, el agua que llega a cada paso hasta tu hogar; el ojo queda quieto */
+/* Hallmark · waive 54 · el eyebrow y las etiquetas en mayúsculas de las promos y los sellos de la portada los pidió el encargo */
+/* Hallmark · waive 63 · el punto y el separador "·" del estado "Abierto ahora" de la portada los pidió el encargo; el punto indica el estado y el texto lo dice */
+/* Hallmark · waive 34 · overflow-x: hidden en html lo pidió el encargo; body usa clip, con hidden solo como respaldo */
+/* Hallmark · dismissed 25 · .canal__texto y .prueba__texto son de una o dos frases de la referencia, por eso van desde 28ch */
 @import "./tokens.css";
 @import "./base.css" layer(base);
+@import "./pedido.css";
+@import "./promos.css";
+@import "./alianzas.css";
+@import "./portada.css";
 
 /* ---------- Página ---------- */
 
 html {
   touch-action: manipulation;
   -webkit-tap-highlight-color: color-mix(in oklab, var(--color-ink) 14%, transparent);
-  scroll-padding-top: var(--space-md);
+  /* El espacio para la barra fija lo dan los scroll-margin de portada.css. */
+  scroll-padding-top: 0;
   scroll-behavior: smooth;
 }
 
@@ -60,11 +68,6 @@ html {
   .btn--primary { padding: 0 var(--space-xl); font-size: var(--text-lg); }
 }
 
-.btn--quiet { background: transparent; color: var(--color-ink); }
-.btn--quiet:hover { background: var(--color-paper-2); border-color: var(--color-ink); }
-
-.btn--header { min-height: 44px; padding: 0 var(--space-md); }
-
 /* Sobre agua profunda: contorno claro; al pasar, se llena de aqua. */
 .btn--on-deep {
   border-color: var(--color-deep-ink);
@@ -77,178 +80,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: background-color var(--dur-short) linear, border-color var(--dur-short) linear, color var(--dur-short) linear; }
   .btn:active { transform: none; }
-}
-
-/* ---------- Encabezado ---------- */
-
-.site-header { background: var(--color-paper); color: var(--color-ink); }
-
-.site-header__bar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "mark action"
-    "nav nav";
-  align-items: center;
-  column-gap: var(--space-md);
-  padding-top: var(--space-md);
-}
-.wordmark { grid-area: mark; }
-.site-nav { grid-area: nav; }
-.btn--header { grid-area: action; }
-
-.wordmark {
-  display: inline-flex;
-  flex-direction: column;
-  justify-self: start;
-  gap: var(--space-2xs);
-  padding-block: var(--space-2xs);
-  text-decoration: none;
-}
-.wordmark__name {
-  font-family: var(--font-outlier);
-  font-weight: 800;
-  font-size: var(--text-2xl);
-  line-height: 0.9;
-  letter-spacing: var(--tracking-display);
-}
-.wordmark__line { font-size: var(--text-xs); line-height: 1.2; color: var(--color-ink-2); white-space: nowrap; }
-.wordmark:hover .wordmark__name { color: var(--color-ink-2); }
-.wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
-
-/* En teléfono las anclas son una fila deslizable que llega al borde. */
-.site-nav {
-  margin-inline: calc(-1 * var(--gutter));
-  margin-top: var(--space-xs);
-}
-.site-nav__list {
-  display: flex;
-  gap: var(--space-lg);
-  margin: 0;
-  padding: 0 var(--gutter);
-  list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-.site-nav__list::-webkit-scrollbar { display: none; }
-.site-nav__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-  font-size: var(--text-sm);
-  white-space: nowrap;
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color var(--dur-short) var(--ease-out);
-}
-.site-nav__link:hover { text-decoration-color: currentColor; }
-.site-nav__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
-
-@media (min-width: 60rem) {
-  .site-header__bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "mark nav action";
-    column-gap: var(--space-xl);
-    padding-block: var(--space-md);
-  }
-  .site-nav { margin: 0; justify-self: center; }
-  .site-nav__list { gap: var(--space-xl); padding: 0; overflow: visible; }
-  .site-nav__link { font-size: var(--text-md); }
-}
-
-/* ---------- Héroe ---------- */
-
-.hero {
-  overflow: clip;
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-
-.hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding-top: var(--space-xl);
-}
-
-.hero__text { display: flex; flex-direction: column; gap: var(--space-lg); }
-
-.hero__title {
-  max-width: 12ch;
-  font-weight: 800;
-  font-size: var(--text-display);
-  line-height: 1.02;
-  letter-spacing: var(--tracking-display);
-}
-
-.hero__lede {
-  max-width: 30ch;
-  font-size: var(--text-lead);
-  line-height: 1.45;
-  color: var(--color-ink-2);
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-xs);
-}
-
-/* Entrada: una sola subida de 8px, escalonada. Visible sin JavaScript. */
-.rise { animation: rise 500ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
-}
-
-.hero__ojo {
-  width: 112%;
-  margin-top: var(--space-xl);
-  margin-inline: -6%;
-  /* En teléfono el ojo es un domo: su parte baja queda bajo el borde. */
-  margin-bottom: -38%;
-}
-
-@media (min-width: 60rem) {
-  .hero__grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: center;
-    column-gap: var(--gap-columns);
-    min-height: calc(100svh - var(--space-3xl));
-    padding-block: var(--space-xl) var(--space-2xl);
-  }
-  .hero__ojo {
-    width: 100%;
-    max-width: 600px;
-    justify-self: end;
-    margin: 0;
-  }
-}
-
-/* ---------- Franja de confianza ---------- */
-
-.confianza { background: var(--color-deep); color: var(--color-deep-ink); }
-.confianza__lista {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin: 0;
-  padding-block: var(--space-md);
-  list-style: none;
-}
-/* Separados por líneas, nunca por puntos. */
-.confianza__dato {
-  padding-block: var(--space-sm);
-  font: 700 var(--text-lg)/1.3 var(--font-display);
-}
-.confianza__dato + .confianza__dato { border-top: 1px solid color-mix(in oklab, var(--color-deep-ink) 25%, transparent); }
-
-@media (min-width: 60rem) {
-  .confianza__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-lg); }
-  .confianza__dato { padding-block: var(--space-xs); }
-  .confianza__dato + .confianza__dato { border-top: 0; border-left: 1px solid color-mix(in oklab, var(--color-deep-ink) 25%, transparent); padding-left: var(--gap-columns); }
 }
 
 /* ---------- Ojo de agua (hilo conductor) ---------- */
@@ -273,22 +104,6 @@ html {
 .ojo--profundo .ojo__ripple { border-color: var(--color-deep-ink); }
 .ojo--profundo .ojo__drop { background: var(--color-sol); }
 
-/* Al cargar (héroe): la gota cae y se abren los anillos, una vez, ~0,8 s. */
-.ojo--carga .ojo__terrace { animation: terrace 420ms var(--ease-out) both; animation-delay: calc(260ms + var(--r) * 50ms); }
-.ojo--carga .ojo__water { animation: terrace 420ms var(--ease-out) both; animation-delay: 200ms; }
-.ojo--carga .ojo__drop { animation: drop 260ms var(--ease-in) both; animation-delay: 120ms; }
-.ojo--carga .ojo__ripple { animation: ripple 520ms var(--ease-out) both; animation-delay: calc(360ms + var(--r) * 90ms); }
-
-@keyframes drop {
-  from { opacity: 0; transform: translateY(-320%) scale(0.6); }
-}
-@keyframes ripple {
-  from { opacity: 0; transform: scale(0.2); }
-}
-@keyframes terrace {
-  from { opacity: 0; transform: scale(0.92); }
-}
-
 /* ---------- Secciones ---------- */
 
 .section { padding-block: var(--section-gap); }
@@ -309,6 +124,25 @@ html {
   letter-spacing: var(--tracking-display);
 }
 
+/* ---------- Bloques de pantalla completa ---------- */
+
+/* Como la portada: cada bloque llena la pantalla. Al llegar por un enlace
+ * queda justo debajo de la barra, y el contenido se centra en lo que se ve. */
+.bloque {
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-margin-top: var(--alto-cabecera);
+}
+.section.bloque { padding-block: 0; }
+.bloque__marco {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--alto-cabecera));
+  min-height: calc(100svh - var(--alto-cabecera));
+  padding-block: clamp(72px, 10svh, 120px);
+}
+
 /* Una sola forma de aparecer al bajar: subir 16px, guiada por el scroll.
  * Sin soporte (o sin JavaScript) todo está visible desde el inicio. */
 @supports (animation-timeline: view()) {
@@ -316,198 +150,6 @@ html {
 }
 @keyframes aparecer {
   from { opacity: 0; transform: translateY(16px); }
-}
-
-/* ---------- Cómo pedir: el canal ---------- */
-
-.como { display: grid; gap: var(--space-2xl); }
-
-.como__head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-lg);
-}
-
-.canal {
-  --marca: 48px;
-  position: relative;
-  display: grid;
-  gap: var(--space-2xl);
-  margin: 0;
-  padding: 0 0 0 calc(var(--marca) + var(--space-lg));
-  list-style: none;
-  view-timeline: --canal block;
-}
-/* El cauce y el agua que lo recorre al bajar. */
-.canal::before,
-.canal::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--marca) / 2 - 2px);
-  top: var(--space-lg);
-  bottom: var(--space-lg);
-  width: 4px;
-  border-radius: var(--radius-pill);
-}
-.canal::before { background: color-mix(in oklab, var(--color-accent) 22%, transparent); }
-.canal::after { background: var(--color-accent); transform-origin: top; }
-
-.canal__paso { position: relative; display: grid; gap: var(--space-xs); view-timeline: --paso block; }
-
-/* Cada estación es un anillo que se llena de agua cuando llega el canal. */
-.canal__marca {
-  position: absolute;
-  left: calc(-1 * (var(--marca) + var(--space-lg)));
-  top: calc(-1 * var(--space-2xs));
-  z-index: var(--z-base);
-  display: grid;
-  place-items: center;
-  width: var(--marca);
-  height: var(--marca);
-  border: 3px solid var(--color-ink);
-  border-radius: 50%;
-  background: var(--color-paper-3);
-}
-.canal__marca::before {
-  content: "";
-  position: absolute;
-  inset: var(--space-2xs);
-  border-radius: 50%;
-  background: var(--color-aqua);
-}
-.canal__numero {
-  position: relative;
-  font: 800 var(--text-xl)/1 var(--font-display);
-  color: var(--color-ink);
-}
-.canal__titulo { font-weight: 800; font-size: var(--text-title); line-height: 1.15; }
-.canal__texto { max-width: 40ch; color: var(--color-ink-2); }
-
-@supports (animation-timeline: view()) {
-  .canal::after { animation: cauce linear both; animation-timeline: --canal; animation-range: entry 30% cover 65%; }
-  .canal__marca::before { animation: llenar linear both; animation-timeline: --paso; animation-range: entry 60% cover 45%; }
-}
-@keyframes cauce {
-  from { transform: scaleY(0); }
-}
-@keyframes llenar {
-  from { opacity: 0; transform: scale(0); }
-}
-
-@media (min-width: 60rem) {
-  .como {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
-    column-gap: var(--gap-columns);
-  }
-  .como__head { position: sticky; top: var(--space-2xl); }
-  .canal { --marca: 56px; gap: var(--space-3xl); }
-}
-
-/* ---------- Promociones ---------- */
-
-.section--sol.section--promos { padding-block: var(--section-gap-l); }
-
-.promos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2xl) var(--gap-columns);
-}
-
-.promo-lead {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-md);
-}
-.promo-lead__cifra {
-  display: flex;
-  align-items: center;
-  gap: 0.14em;
-  font: 800 clamp(5.5rem, 22vw, 12rem)/0.9 var(--font-display);
-  letter-spacing: -0.04em;
-}
-.promo-lead__mas { font-size: 0.6em; }
-/* La recarga gratis es la gota: un 1 dentro de un anillo de agua. */
-.promo-lead__gota {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 1.3em;
-  height: 1.3em;
-  margin-left: 0.12em;
-  border-radius: 50%;
-  background: var(--color-deep);
-  color: var(--color-deep-ink);
-  font-size: 0.66em;
-  letter-spacing: 0;
-}
-.promo-lead__gota::after {
-  content: "";
-  position: absolute;
-  inset: -0.22em;
-  border: 0.05em solid var(--color-accent);
-  border-radius: 50%;
-}
-.promo-lead__etiqueta {
-  margin-top: calc(-1 * var(--space-sm));
-  font: 800 var(--text-section)/1 var(--font-display);
-  letter-spacing: var(--tracking-display);
-}
-.promo-lead__texto { font-size: var(--text-lead); max-width: 30ch; }
-
-.recarga {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  padding-top: var(--space-lg);
-  border-top: 3px solid var(--color-ink);
-}
-.recarga__titulo { font-weight: 800; font-size: var(--text-title); }
-.recarga__texto { max-width: 32ch; }
-
-/* Presentaciones y precios: filas entre líneas, la cifra en grande. */
-.precios { width: 100%; border-collapse: collapse; }
-.precios__fila { border-bottom: 1px solid var(--color-rule); }
-.precios__fila:first-child { border-top: 1px solid var(--color-rule); }
-.precios__litros,
-.precios__precio,
-.precios__pendiente { padding-block: var(--space-sm); vertical-align: baseline; }
-.precios__litros { text-align: left; font: 800 var(--text-2xl)/1.1 var(--font-display); }
-.precios__precio { text-align: right; font: 800 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); }
-.precios__pendiente { text-align: right; font-size: var(--text-sm); color: var(--color-ink-2); }
-.recarga__pagos { margin-block: var(--space-xs); }
-
-.promos__pozos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--gap-columns);
-}
-/* "Pozos": bloques de agua profunda dentro del sol. */
-.pozo {
-  --color-focus: var(--color-focus-on-deep);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-md);
-  padding: var(--space-xl) var(--space-lg);
-  border-radius: var(--radius-card);
-  background: var(--color-deep);
-  color: var(--color-deep-ink);
-}
-.pozo__titulo { font-weight: 800; font-size: var(--text-2xl); line-height: 1.1; }
-.pozo__texto { max-width: 42ch; }
-.pozo__nota { margin-top: calc(-1 * var(--space-xs)); margin-bottom: var(--space-xs); font-size: var(--text-sm); color: var(--color-deep-ink-2); }
-.pozo__texto:last-of-type { margin-bottom: var(--space-xs); }
-
-@media (min-width: 60rem) {
-  .promos { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .promos__title, .promos__pozos { grid-column: 1 / -1; }
-  .recarga { align-self: end; }
-  .promos__pozos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pozo { padding: var(--space-2xl) var(--space-xl); }
 }
 
 /* ---------- Prueba gratis ---------- */
@@ -520,7 +162,7 @@ html {
   gap: var(--space-lg);
 }
 .prueba__texto { max-width: 40ch; font-size: var(--text-lead); line-height: 1.45; }
-.prueba__nota { max-width: 48ch; font-size: var(--text-sm); color: var(--color-deep-ink-2); }
+.prueba__nota { max-width: 48ch; font-size: var(--text-sm); color: var(--color-ink-2); }
 
 .proximamente {
   display: flex;
@@ -531,7 +173,7 @@ html {
 }
 .proximamente__ojo { width: min(80%, 380px); }
 .proximamente__texto { display: grid; gap: var(--space-xs); justify-items: center; }
-.proximamente__titulo { font: 800 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.proximamente__titulo { font: 800 var(--text-3xl)/1 var(--font-marca); letter-spacing: var(--tracking-display); }
 
 /* Mapa esquemático (solo aparece cuando hay puntos publicados). */
 .mapa { display: grid; gap: var(--space-lg); }
@@ -539,7 +181,7 @@ html {
   position: relative;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-card);
-  background-color: var(--color-paper-3);
+  background-color: var(--color-paper);
   background-image: radial-gradient(circle, color-mix(in oklab, var(--color-ink) 22%, transparent) 1.5px, transparent 1.6px);
   background-size: var(--space-lg) var(--space-lg);
 }
@@ -560,32 +202,13 @@ html {
   border-radius: 50%;
   background: color-mix(in oklab, var(--color-aqua) 70%, var(--color-paper-3));
 }
-.mapa__numero { position: relative; font: 800 var(--text-lg)/1 var(--font-display); color: var(--color-ink); }
+.mapa__numero { position: relative; font: 800 var(--text-lg)/1 var(--font-marca); color: var(--color-ink); }
 .mapa__lista { display: grid; gap: var(--space-md); margin: 0; padding-left: 1.5em; }
 .mapa__item { display: grid; gap: var(--space-2xs); }
 .mapa__nombre { font-weight: 700; }
 
 @media (min-width: 60rem) {
   .prueba { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
-}
-
-/* ---------- Sé partner ---------- */
-
-.partner { display: grid; gap: var(--space-2xl); align-items: center; }
-.partner__text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-lg);
-}
-.partner__title { max-width: 18ch; }
-.partner__texto { max-width: 46ch; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
-.partner__figura { display: grid; justify-items: center; }
-.partner__ojo { width: min(70%, 300px); }
-
-@media (min-width: 60rem) {
-  .partner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); }
-  .partner__ojo { width: min(100%, 440px); }
 }
 
 /* ---------- Fotos propias (espacios preparados) ---------- */
@@ -597,6 +220,8 @@ html {
 
 .site-footer {
   --color-focus: var(--color-focus-on-deep);
+  /* La sección de arriba también es mar: una línea las separa. */
+  border-top: 1px solid color-mix(in oklab, var(--color-deep-ink) 25%, transparent);
   padding-block: var(--space-3xl) var(--space-xl);
   background: var(--color-deep);
   color: var(--color-deep-ink);
@@ -618,7 +243,7 @@ html {
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 800 var(--text-xl)/1.2 var(--font-display);
+  font: 800 var(--text-xl)/1.2 var(--font-marca);
 }
 .site-footer__contacto {
   display: flex;
@@ -634,6 +259,15 @@ html {
   color: var(--color-deep-ink-2);
 }
 
+/* En teléfono, una línea por dato; desde 640 px, en una sola con puntos. */
+.site-footer__creditos { display: flex; flex-direction: column; align-items: flex-start; }
+.site-footer__creditos a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-weight: 600; overflow-wrap: anywhere; text-decoration-line: underline; }
+.site-footer__punto { display: none; }
+@media (min-width: 40rem) {
+  .site-footer__creditos { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--space-sm); }
+  .site-footer__punto { display: inline; }
+}
+
 @media (min-width: 60rem) {
   .site-footer__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); align-items: start; }
   .site-footer__valores { flex-direction: column; font-size: var(--text-2xl); }
@@ -644,12 +278,22 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise,
   .reveal,
   .ojo__terrace,
   .ojo__water,
   .ojo__drop,
-  .ojo__ripple,
-  .canal::after,
-  .canal__marca::before { animation: none; }
+  .ojo__ripple { animation: none; }
+}
+
+/* ---------- Títulos y cifras grandes ---------- */
+
+/* Al final y con :is(), para mandar sobre las reglas de cada sección. */
+:is(h1, h2, h3, .destacado__grande, .cuenta__numero) {
+  font-family: var(--font-display);
+  font-synthesis: none;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
 }

@@ -17,25 +17,35 @@ export type Dato<T> = {
 
 const dato = <T>(valor: T, confirmado: boolean): Dato<T> => ({ valor, confirmado });
 
+export type ProductoDeNegocio = {
+  readonly id: string;
+  readonly nombre: string;
+  /** En céntimos. */
+  readonly precio: number;
+  readonly confirmado: boolean;
+};
+
+/** Lo que se puede pedir en el formulario. Solo se muestran los confirmados. */
+const productos: readonly ProductoDeNegocio[] = [
+  // (7 L se retiró de la página.)
+  { id: "bidon-20", nombre: "Bidón de 20\u00a0L", precio: 1000, confirmado: true },
+];
+
 export const negocio = {
   zonas: dato(["Nasca", "Palpa", "Marcona", "Acarí", "Chala"] as const, true),
-  /** Litros de cada presentación. */
-  presentaciones: dato([20, 7] as const, true),
-  /** Precio por recarga, en céntimos, según los litros. */
-  precios: {
-    20: dato<number | null>(1000, true),
-    7: dato<number | null>(null, false), // pendiente
-  },
+  productos,
   entregaGratis: dato(true, true),
   horario: dato("Todos los días, de 7 am a 9 pm", true),
   pagos: dato(["efectivo", "Yape", "Plin"] as const, true),
+  /** A qué número se paga con cada aplicación: solo dígitos, 9 cifras.
+   * Confirmados por Luis (vienen de los flyers del cliente). */
+  numerosDePago: {
+    Yape: dato<string | null>("922661211", true),
+    Plin: dato<string | null>("933475979", true),
+  },
   /** "Más de N años". */
   aniosMinimos: dato(4, true),
   clientes: dato("Más de 100 familias y negocios", false), // sin confirmar
-  atendemos: dato(
-    ["familias", "restaurantes", "oficinas", "tiendas", "grifos", "colegios"] as const,
-    true,
-  ),
   dispensador: dato("según disponibilidad", true),
   /** Teléfono para llamadas: solo dígitos, 9 cifras. */
   telefonoLlamadas: dato<string | null>(null, false), // pendiente
@@ -54,5 +64,5 @@ export const listaY = (items: readonly string[]) => y.format(items);
 /** ["a", "b", "c"] → "a, b o c". */
 export const listaO = (items: readonly string[]) => o.format(items);
 
-/** 20 → "20 L" (con espacio que no se parte). */
-export const litros = (n: number) => `${n} L`;
+export const productosPublicados = (lista: readonly ProductoDeNegocio[] = negocio.productos) =>
+  lista.filter((producto) => producto.confirmado);
